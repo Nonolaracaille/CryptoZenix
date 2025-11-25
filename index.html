@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<img src="CryptZenixLogo.png" />
+  <form class="form" id="loginForm">
+    <div class="control">
+      <h1>Connexion</h1>
+    </div>
+
+    <div class="control block-cube block-input">
+      <input id="username" name="username" placeholder="Nom d'utilisateur" type="text" required>
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+    </div>
+
+    <div class="control block-cube block-input">
+      <input id="password" name="password" placeholder="Mot de passe" type="password" required>
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+    </div>
+
+    <button class="btn block-cube block-cube-hover" type="submit">
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+      <div class="text">Se connecter</div>
+    </button>
+
+    <p class="info">Pas de compte ? <a href="register.html">Créer un compte</a></p>
+  </form>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      const savedUser = localStorage.getItem("username");
+      const savedPass = localStorage.getItem("password");
+
+      if (user === savedUser && pass === savedPass) {
+        window.location.href = "Loading.html";
+      } else {
+        alert("Nom d'utilisateur ou mot de passe incorrect !");
+      }
+    });
+  </script>
+</body>
+</html>

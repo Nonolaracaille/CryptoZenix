@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un compte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<img src="CryptZenixLogo.png" />
+
+  <form class="form" id="registerForm">
+    <div class="control">
+      <h1>Créer un compte</h1>
+    </div>
+
+    <div class="control block-cube block-input">
+      <input id="newUser" placeholder="Nom d'utilisateur" type="text" required>
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+    </div>
+
+    <div class="control block-cube block-input">
+      <input id="newPass" placeholder="Mot de passe" type="password" required>
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+    </div>
+
+    <button class="btn block-cube block-cube-hover" type="submit">
+      <div class="bg-top"><div class="bg-inner"></div></div>
+      <div class="bg-right"><div class="bg-inner"></div></div>
+      <div class="bg"><div class="bg-inner"></div></div>
+      <div class="text">S'inscrire</div>
+    </button>
+
+    <p class="info">Déjà un compte ? <a href="index.html">Se connecter</a></p>
+  </form>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("newUser").value.trim();
+      const pass = document.getElementById("newPass").value.trim();
+
+      localStorage.setItem("username", user);
+      localStorage.setItem("password", pass);
+
+      alert("Compte créé avec succès !");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
